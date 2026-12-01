@@ -2,34 +2,162 @@
     "darklandersapi": "0.0.1",
     "info": {
         "title": "SimpleDarklandersAPI",
-        "version": "0.0.1",
+        "version": "0.0.2",
         "description": "Resources for a simple website",
         "license": {
             "name": "PORCHER Jeanne"
         }
     },
     "concerts": {
-        "0": {
-            "date": "",
-            "title": "",
-            "description": "",
-            "url": "",
-            "time": "",
-            "location": ""
+        "past": {
+            "2026-08-04": {
+                "title": "Marché d'été de Brûlon",
+                "description": "Durant la période estivale, la commune de Brûlon organise un marché permettant aux artisans et artistes locaux d'exposer leur art. C'est à cette occasion que le groupe a fait sa première prestation !",
+                "url": "https://www.youtube.com/embed/7l35cYVXHAI?si=0Vkuw4fHfq9E22zG",
+                "alt_url": "../../assets/photos/group-photo.jpg",
+                "time": "20:00",
+                "location": "Plan d'eau de Brûlon"
+            },
+            "2026-09-27": {
+                "title": "Comice agricole de Brûlon",
+                "description": "Le comice agricole rassemble toute la région autour d'un grand week-end rural, festif et intergénérationnel. Darklanders a performé pour ouvrir la soirée du premier jour de l'évènement.",
+                "url": "",
+                "alt_url": "../../assets/photos/brulon_27092026_group-playing_2.jpeg",
+                "time": "19:00",
+                "location": "Brûlon"
+            }
         },
-        "1": {
-            "date": "",
-            "title": "",
-            "description": "",
-            "url": "",
-            "time": "",
-            "location": ""
+        "tocome": {
+            "2027-04-08": {
+                "title": "VandB de Sablé-sur-Sarthe",
+                "description": "Venez profiter d'une bière aux côtés de DarkLanders au VandB de Sablé-sur-Sarthe.",
+                "url": "",
+                "alt_url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/3d/27/dc/v-and-b-partageur-de.jpg?w=1200&h=1200&s=1",
+                "time": "TBD",
+                "location": "1 rue De La Tuilerie, 72300, Sable Sur Sarthe"
+            }
         }
     },
-    "music-set": {
-        "0": {
-            "title": "",
-            "artist": ""
+    "music-set": [
+        {
+            "title": "Whisky in the Jar",
+            "artist": "Thin Lizzy"
+        },
+        {
+            "title": "When the People Came to Town",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Did you See it Coming",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Trouble in Mind",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Fire on the Water",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "The Pride",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Roadless Travelled",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Keeping my Head Low",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Pete's Las",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Veteran of Rejection",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Glimpses",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "The Fall",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Prime Time",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Re-Run Tomorrow",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "House of Risin Sun",
+            "artist": "The Animals"
+        },
+        {
+            "title": "End of Days",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Turning up The Heat",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Collectoral",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Trouble so Hard",
+            "artist": "Moby"
+        },
+        {
+            "title": "Old as The Hills",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Reach for the Sky",
+            "artist": "Social Distortion"
+        },
+        {
+            "title": "Hell Mend",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "What's the Difference",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Stronger",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Mayenne Blues",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "War",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Ice Man",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Take it to the Man",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Hunt my Woman Down",
+            "artist": "Composition Les"
+        },
+        {
+            "title": "Jailbird",
+            "artist": "Primal Scream"
         }
-    }
+    ]
 }

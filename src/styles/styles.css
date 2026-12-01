@@ -1,54 +1,415 @@
-/* Global */
+/* ==========================================================================
+   DARK LANDERS: stylesheet
+   Requires <html data-bs-theme="dark"> (Bootstrap 5.3 dark mode).
+   Fonts (add in <head>):
+   https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Special+Elite&display=swap
+   ========================================================================== */
 
+/* ---------- Design tokens ------------------------------------------------ */
+:root {
+    --dl-black: #000000;      /* the logo's background */
+    --dl-surface: #121212;    /* cards, modals, inputs */
+    --dl-line: #2e2e2e;       /* borders */
+    --dl-ash: #9a9a96;        /* secondary text */
+    --dl-bone: #edeae3;       /* the logo's mask / lettering */
+
+    --dl-font-display: 'Special Elite', 'Courier New', monospace;
+    --dl-font-body: 'Barlow', 'Segoe UI', Tahoma, sans-serif;
+
+    --bs-body-bg: var(--dl-black);
+    --bs-body-color: var(--dl-bone);
+    --bs-body-font-family: var(--dl-font-body);
+    --bs-body-font-size: 1.0625rem;
+    --bs-body-line-height: 1.65;
+    --bs-border-color: var(--dl-line);
+    --bs-secondary-color: var(--dl-ash);
+    --bs-link-color-rgb: 237, 234, 227;
+    --bs-link-hover-color-rgb: 154, 154, 150;
+}
+
+/* ---------- Global ------------------------------------------------------- */
+body {
+    font-weight: 400;
+    background-color: var(--dl-black);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Photocopy grain: a subtle nod to the logo's rough edges */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--dl-font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--dl-bone);
+}
+
+h1, .h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); }
+h2, .h2 { font-size: clamp(1.75rem, 4.5vw, 2.75rem); }
+h3, .h3 { font-size: clamp(1.35rem, 3vw, 1.75rem); color: var(--dl-bone); }
+
+p { max-width: 70ch; }
+
+a { text-underline-offset: 0.2em; }
+
+strong, b, .fw-bold { font-weight: 600; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+    outline: 2px solid var(--dl-bone);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+/* ---------- Layout helpers ---------------------------------------------- */
 .main {
-    background-color: #595959;
+    background-color: var(--dl-black);
 }
 
-h3 {
-    color: #FFFFFF8C; 
+/* Home page sections (#about, #to-come, #performance-videos, #song-list, #contact) */
+main > section[id],
+.main > section[id] {
+    padding-block: clamp(2rem, 2vw, 4rem);
 }
 
-/* Header */
-
-/* Navbar */
-
-.navbar, .footer {
-    background-color: #1A1E26;
+main > section[id] + section[id] {
+    border-top: 1px solid var(--dl-line);
 }
 
-.navbar-nav .nav-link, .footer{
-    color: #FFFFFF8C;
+/* ---------- Navbar ------------------------------------------------------- */
+.navbar {
+    background-color: var(--dl-black);
+    border-bottom: 1px solid var(--dl-line);
+    padding-block: 0.5rem;
+}
+
+.navbar-brand img {
+    height: 48px;
+    width: auto;
+}
+
+.navbar-nav .nav-link {
+    color: var(--dl-ash);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: 0.6rem 1rem;
+    transition: color 0.15s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus,
+.navbar-nav .nav-link.active {
+    color: var(--dl-bone);
+}
+
+.navbar-nav .nav-link.active {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
 }
 
 .custom-toggler {
-    border: 1px solid #FFFFFF8C;
+    border: 1px solid var(--dl-line);
 }
 
 .custom-toggler .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(237,234,227,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
 }
 
 .custom-toggler:focus {
-    box-shadow: 0 0 0 0.15rem rgba(255,255,255,0.25);
+    box-shadow: 0 0 0 0.15rem rgba(237, 234, 227, 0.3);
 }
 
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        padding-block: 0.75rem;
+    }
+    .navbar-nav .nav-link {
+        padding-inline: 0;
+        border-top: 1px solid var(--dl-line);
+    }
+}
 
-/* About */
+/* ---------- Buttons ------------------------------------------------------ */
+.btn {
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-radius: 0.25rem;
+    letter-spacing: 0.02em;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
 
+/* Primary = the logo inverted: bone on black, flips on hover */
+.btn-primary {
+    --bs-btn-color: #000;
+    --bs-btn-bg: var(--dl-bone);
+    --bs-btn-border-color: var(--dl-bone);
+    --bs-btn-hover-color: var(--dl-bone);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-border-color: var(--dl-bone);
+    --bs-btn-active-color: var(--dl-bone);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-active-border-color: var(--dl-bone);
+    --bs-btn-focus-shadow-rgb: 237, 234, 227;
+}
+
+.btn-outline-light {
+    --bs-btn-color: var(--dl-bone);
+    --bs-btn-border-color: #555;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: var(--dl-bone);
+    --bs-btn-hover-border-color: var(--dl-bone);
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: var(--dl-bone);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #e07a7a;
+    --bs-btn-border-color: #5a2b2b;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #e07a7a;
+    --bs-btn-hover-border-color: #e07a7a;
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--dl-bone);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: #555;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: var(--dl-bone);
+    --bs-btn-hover-border-color: var(--dl-bone);
+}
+
+/* ---------- Cards, lists, tables ---------------------------------------- */
+.card {
+    --bs-card-bg: var(--dl-surface);
+    --bs-card-border-color: var(--dl-line);
+    --bs-card-border-radius: 0.25rem;
+    --bs-card-cap-bg: transparent;
+    box-shadow: none !important;
+}
+
+.list-group {
+    --bs-list-group-bg: transparent;
+    --bs-list-group-border-color: var(--dl-line);
+    --bs-list-group-color: var(--dl-bone);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--dl-bone);
+    --bs-table-border-color: var(--dl-line);
+    --bs-table-striped-bg: rgba(237, 234, 227, 0.04);
+    --bs-table-hover-bg: rgba(237, 234, 227, 0.07);
+}
+
+/* Embedded videos always fit their column */
+iframe,
+.ratio iframe,
+video {
+    max-width: 100%;
+    border: 1px solid var(--dl-line);
+}
+
+/* ---------- About: the one inverted section ------------------------------
+   Black page, bone-white section: the mask on the logo, as a layout. */
 #about {
-    background-color: #E5E8EB;
+    background-color: var(--dl-bone);
+    color: #000;
+    --bs-body-color: #000;
+    --bs-secondary-color: #4a4a47;
+    --bs-link-color-rgb: 0, 0, 0;
+    --bs-link-hover-color-rgb: 74, 74, 71;
+    border-top: 0;
 }
 
-/* Contact */
+#about h1, #about h2, #about h3, #about h4, #about h5, #about h6 {
+    color: #000;
+}
 
-.contact-image {
+#about h4, #about p {
+    color: var(--dl-bone);
+}
+
+#about .btn-primary {
+    --bs-btn-color: var(--dl-bone);
+    --bs-btn-bg: #000;
+    --bs-btn-border-color: #000;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-border-color: #000;
+}
+
+/* ---------- Hero -------------------------------------------------------- */
+
+/* Default: mobile */
+.hero-logo {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
 }
 
-.card > .contact-form {
-    background-color: #8C8C8C;
+/* Laptop and larger screens */
+@media (min-width: 768px) {
+    .hero-logo {
+        width: 50%;
+    }
 }
 
-/* Footer */
+#concert-caption {
+    position: static;
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+#past-concerts-content .carousel-item {
+    position: relative;
+}
+
+#past-concerts-content .carousel-caption {
+    display: none !important;
+}
+
+#concert-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+#concert-caption h4,
+#concert-caption p {
+    width: 100%;
+    text-align: center;
+}
+
+#concert-caption p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ---------- Forms -------------------------------------------------------- */
+.form-label {
+    font-weight: 500;
+    color: var(--dl-bone);
+    margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+    background-color: #0a0a0a;
+    border: 1px solid #3a3a3a;
+    color: var(--dl-bone);
+    border-radius: 0.25rem;
+    padding: 0.6rem 0.85rem;
+}
+
+.form-control::placeholder {
+    color: #6e6e6a;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #0a0a0a;
+    color: var(--dl-bone);
+    border-color: var(--dl-bone);
+    box-shadow: 0 0 0 0.2rem rgba(237, 234, 227, 0.18);
+}
+
+/* ---------- Contact ------------------------------------------------------ */
+.contact-image {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: fill;          /* was "fill", which stretched the image */
+    filter: grayscale(1) contrast(1.1);
+}
+
+.card > .contact-form,
+.contact-form {
+    background-color: var(--dl-surface);
+}
+
+/* ---------- Modal (admin) ------------------------------------------------ */
+.modal-content {
+    background-color: var(--dl-surface);
+    border: 1px solid var(--dl-line);
+    border-radius: 0.25rem;
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--dl-line);
+}
+
+.modal-title {
+    font-family: var(--dl-font-display);
+    font-size: 1.4rem;
+}
+
+.modal-backdrop {
+    --bs-backdrop-opacity: 0.8;
+}
+
+/* ---------- Admin dashboard --------------------------------------------- */
+.admin-title {
+    margin: 0;
+}
+
+.admin-group {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--dl-line);
+}
+
+.admin-group h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.admin-group .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.5rem;
+    text-align: left;
+}
+
+.login-card {
+    max-width: 26rem;
+    margin-inline: auto;
+}
+
+/* ---------- Footer ------------------------------------------------------- */
+.footer {
+    background-color: var(--dl-black);
+    border-top: 1px solid var(--dl-line);
+    color: var(--dl-ash);
+    padding-block: 2rem;
+    font-size: 0.95rem;
+}
+
+.footer a {
+    color: var(--dl-bone);
+}
+
+.footer .sitename {
+    color: var(--dl-bone);
+}
